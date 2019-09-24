@@ -11,6 +11,9 @@ As a new maintainer of the `my_testing_module` module, you've just discovered so
 * If multiple scenarios apply, it should show all of the above messages.
   * It's actually just showing the first message it encounters.
 
+
+## The Proposed Fix
+
 To fix it, you are proposing changing the code from this:
 ```php
   /**
@@ -71,11 +74,12 @@ To this:
 
 You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
 
+## Deciding What to Test
 
 Fortunately, there's already a unit test class that covers this file, so we don't have to start from scratch. We want to add tests for the following four conditions:
 
-1. The user doesn't have any of these permissions set.
-2. The user has both of the permissions set.
-3. The user only has the `my super secret privilege` permission.
-4. The user only has the `yet another privilege` permission.
+1. The user only has the `my super secret privilege` permission.
+2. The user only has the `yet another privilege` permission.
+3. The user has both of the permissions set.
+4. The user doesn't have any of these permissions set.
 
