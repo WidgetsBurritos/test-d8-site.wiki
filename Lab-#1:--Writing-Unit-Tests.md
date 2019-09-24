@@ -1,4 +1,4 @@
-**Problem Statement:**
+## Problem Statement
 
 As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageControllerTest::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
 
@@ -70,3 +70,12 @@ To this:
 ```
 
 You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
+
+
+Fortunately, there's already a unit test class that covers this file, so we don't have to start from scratch. We want to add tests for the following four conditions:
+
+1. The user doesn't have any of these permissions set.
+2. The user has both of the permissions set.
+3. The user only has the `my super secret privilege` permission.
+4. The user only has the `yet another privilege` permission.
+
