@@ -207,3 +207,7 @@ Pass      Other      MyMessageControll   83 Drupal\Tests\my_testing_module\Unit
 ```
 
 We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
+
+## Automate the Test Running
+
+You can now test your changes against the full test suite, by opening a pull request against this repo and let GitHub Actions take care of the rest. 
