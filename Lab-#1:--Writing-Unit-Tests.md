@@ -205,3 +205,5 @@ Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
     
 Pass      Other      MyMessageControll   83 Drupal\Tests\my_testing_module\Unit
 ```
+
+We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
