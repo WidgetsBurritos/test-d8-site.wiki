@@ -112,3 +112,33 @@ Test run duration: 0 sec
 ```
 
 If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
+
+## Reviewing the Existing Tests
+
+Before writing any new tests for this class, let's take a look at what is already here:
+1. ```public function setUp()```
+    - `$this->user` is a mock user account that will always show the name "John Doe"
+    - `$this->config_factory` is a mock config factory that always returns `FALSE`
+    - `$this->logger` is a mock logging service
+    - We're also calling `$this->setStringTranslation($this->getStringTranslationStub())`, which is a mechanism for mocking `$this->t()` methods.
+2. ```public function testTitleShowsCurrentUser()```
+    - `$controller` is instantiated using mock variables defined in `setUp()`
+    - The same translation stub that we set on `$this` is getting set on `$controller`.
+    - We then set the expectation that `$controller->title()` will say 'Hi John Doe.'
+
+## Writing the Tests
+
+1. Create a new unit test method.
+    ```php
+    /**
+     * Test super secret privilege returns correct messages.
+     *
+     * @cover MyMessageController::getMessageForUser().
+     */
+    public function testGetMessageForSuperSecretUserShowsCorrectMessages() {
+    }
+    ```php
+2. Instantiate the controller in our test.
+    ```
+    $controller = new MyMessageController($this->user, $this->config_factory, $this->logger);
+    ```
