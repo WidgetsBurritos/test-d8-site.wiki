@@ -88,27 +88,18 @@ Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](web/mod
 
 Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
 ```bash
-php ./web/core/scripts/run-tests.sh --color --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
+php ./web/core/scripts/run-tests.sh --color --verbose --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
 ```
 
-This should generate the following response:
+The response should contain the following text:
 
 ```
-Drupal test run
----------------
+---- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
 
-Tests to be run:
-  - Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest
 
-Test run started:
-  Tuesday, September 24, 2019 - 04:06
-
-Test summary
-------------
-
-Drupal\Tests\my_testing_module\Unit\Controller\MyMessageCont   1 passes                                      
-
-Test run duration: 0 sec
+Status    Group      Filename          Line Function                            
+--------------------------------------------------------------------------------
+Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
 ```
 
 If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
@@ -137,8 +128,80 @@ Before writing any new tests for this class, let's take a look at what is alread
      */
     public function testGetMessageForSuperSecretUserShowsCorrectMessages() {
     }
+    ```
+2. Instantiate the controller in our test and set the translation stub.
     ```php
-2. Instantiate the controller in our test.
-    ```
     $controller = new MyMessageController($this->user, $this->config_factory, $this->logger);
+    $controller->setStringTranslation($this->getStringTranslationStub());
     ```
+
+3. Set our expectation. 
+    ```php
+    $expected = $this->t('You are logged in.') . '<br>' .
+      $this->t('You are special.');
+    $this->assertEquals($expected, (string) $controller->getMessageForUser($this->user));
+    ```
+    Tip: By type-casting to a string from TranslatableMarkup object, we make it a little easier to debug our error.
+
+At this point, let's run our tests again. We should see a failure:
+
+```
+---- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
+
+
+Status    Group      Filename          Line Function                            
+--------------------------------------------------------------------------------
+Fail      Other      phpunit-259.xml      0 Drupal\Tests\my_testing_module\Unit
+    PHPunit Test failed to complete; Error: PHPUnit 6.5.14 by Sebastian
+    Bergmann and contributors.
+    
+    Testing
+    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest
+    .F                                                                  2 / 2
+    (100%)
+    
+    Time: 233 ms, Memory: 6.00MB
+    
+    There was 1 failure:
+    
+    1)
+    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest::testGetMessageForSuperSecretUserShowsCorrectMessages
+    Failed asserting that two strings are equal.
+    --- Expected
+    +++ Actual
+    @@ @@
+    -&#039;You are logged in.&lt;br&gt;You are special.&#039;
+    +&#039;You are logged in.&#039;
+    
+    /Users/davi0040/github/test-d8-site/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php:95
+    
+    FAILURES!
+    Tests: 2, Assertions: 2, Failures: 1.
+```
+
+^ From this we can see that we're missing the `You are special.` string. This is expected because we are just using the generic mock user. It has no special permissions. So we need to add those permissions. To do so, we simply need to add this anywhere above the `$this->getMessageForUser()` method call in the test method.
+
+```php
+    $this->user->expects($this->any())
+      ->method('hasPermission')
+      ->will($this->returnCallback(
+        function ($permission) {
+          return $permission == 'my super secret privilege';
+        }
+      ));
+```
+
+^ This means that any time the `hasPermission` method is called on our mock user, it will execute the callback defined above. If the permission passed in was `my super secret privilege` it will return `TRUE`, otherwise `FALSE`, simulating a user with only that permission set.
+
+Now if we rerun the tests, we should see two passing tests: 
+
+```
+---- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
+
+
+Status    Group      Filename          Line Function                            
+--------------------------------------------------------------------------------
+Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
+    
+Pass      Other      MyMessageControll   83 Drupal\Tests\my_testing_module\Unit
+```
