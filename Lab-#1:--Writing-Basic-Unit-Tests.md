@@ -1,6 +1,6 @@
 **Problem Statement:**
 
-As a maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageControllerTest::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
+As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageControllerTest::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
 
 * It's supposed to show a message for any authenticated users that says: "You are logged in"
   * It's actually showing "You might be logged in" instead.
@@ -68,3 +68,5 @@ To this:
     return implode('<br>', $messages);
   }
 ```
+
+You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
