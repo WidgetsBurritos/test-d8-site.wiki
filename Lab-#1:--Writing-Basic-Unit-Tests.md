@@ -10,3 +10,61 @@ As a maintainer of the `my_testing_module` module, you've just discovered someth
   * This part is working.
 * If multiple scenarios apply, it should show all of the above messages.
   * It's actually just showing the first message it encounters.
+
+To fix it, you are proposing changing the code from this:
+```php
+  /**
+   * Retrieves the message for the specified user.
+   *
+   * @param \Drupal\Core\Session\AccountInterface $user
+   *   User account.
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
+   *   User message.
+   */
+  public function getMessageForUser(AccountInterface $user) {
+    if ($user->hasPermission('my super secret privilege')) {
+      $this->log('info', 'super secret privilege granted');
+      return $this->t("You aren't all that special.");
+    }
+    elseif ($user->hasPermission('yet another privilege')) {
+      $this->log('info', 'yet another privilege granted');
+      return $this->t('You have yet another privilege.');
+    }
+    else {
+      $this->log('warning', 'unprivileged access');
+    }
+    return $this->t('You might be logged in.');
+  }
+```
+
+To this:
+```php
+  /**
+   * Retrieves the message for the specified user.
+   *
+   * @param \Drupal\Core\Session\AccountInterface $user
+   *   User account.
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
+   *   User message.
+   */
+  public function getMessageForUser(AccountInterface $user) {
+    $messages = [$this->t('You are logged in.')];
+    $has_elevated_permission = FALSE;
+    if ($user->hasPermission('my super secret privilege')) {
+      $this->log('info', 'super secret privilege granted');
+      $has_elevated_permission = TRUE;
+      $messages[] = $this->t('You are special.');
+    }
+    if ($user->hasPermission('yet another privilege')) {
+      $this->log('info', 'yet another privilege granted');
+      $has_elevated_permission = TRUE;
+      $messages[] = $this->t('You have yet another privilege.');
+    }
+    if (!$has_elevated_permission) {
+      $this->log('warning', 'unprivileged access');
+    }
+    return implode('<br>', $messages);
+  }
+```
