@@ -84,3 +84,31 @@ Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](web/mod
 3. The user has both of the permissions set.
 4. The user doesn't have any of these permissions set.
 
+## Running the Tests
+
+Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
+```bash
+php ./web/core/scripts/run-tests.sh --color --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
+```
+
+This should generate the following response:
+
+```
+Drupal test run
+---------------
+
+Tests to be run:
+  - Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest
+
+Test run started:
+  Tuesday, September 24, 2019 - 04:06
+
+Test summary
+------------
+
+Drupal\Tests\my_testing_module\Unit\Controller\MyMessageCont   1 passes                                      
+
+Test run duration: 0 sec
+```
+
+If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
