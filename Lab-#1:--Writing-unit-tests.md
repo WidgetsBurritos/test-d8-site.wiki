@@ -1,6 +1,6 @@
 ## Problem Statement
 
-As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageController::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
+As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageController::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L82-L104).
 
 * It's supposed to show a message for any authenticated users that says: "You are logged in"
   * It's actually showing "You might be logged in" instead.
