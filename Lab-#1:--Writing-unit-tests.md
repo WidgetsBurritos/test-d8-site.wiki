@@ -1,6 +1,6 @@
 ## Problem Statement
 
-As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageControllerTest::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
+As a new maintainer of the `my_testing_module` module, you've just discovered something wrong with [_MyMessageControllerTest::getMessageForUser()_](https://github.com/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php).
 
 * It's supposed to show a message for any authenticated users that says: "You are logged in"
   * It's actually showing "You might be logged in" instead.
@@ -107,12 +107,12 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
 ## Reviewing the Existing Tests
 
 Before writing any new tests for this class, let's take a look at what is already here:
-1. [`public function setUp()`](https://github.com/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L32-L64)
+1. [`public function setUp()`](https://github.com/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L32-L64)
     - `$this->user` is a mock user account that will always show the name "John Doe"
     - `$this->config_factory` is a mock config factory that always returns `FALSE`
     - `$this->logger` is a mock logging service
     - We're also calling `$this->setStringTranslation($this->getStringTranslationStub())`, which is a mechanism for mocking `$this->t()` methods.
-2. [`public function testTitleShowsCurrentUser()`](/WidgetsBurritos/test-d8-site/blob/master/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
+2. [`public function testTitleShowsCurrentUser()`](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
     - This tests [`MyMessageController::title()`](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L115-L120)
     - `$controller` is instantiated using mock variables defined in `setUp()`
     - The same translation stub that we set on `$this` is getting set on `$controller`.
