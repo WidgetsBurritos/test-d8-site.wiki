@@ -77,7 +77,7 @@ To this:
 
 You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
 
-Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php) that covers this class, so we don't have to start from scratch. We want to add tests for the following four conditions:
+Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L10) that covers this class, so we don't have to start from scratch. We want to add tests for the following four conditions:
 
 1. The user only has the `my super secret privilege` permission.
 2. The user only has the `yet another privilege` permission.
