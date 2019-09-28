@@ -113,6 +113,7 @@ Before writing any new tests for this class, let's take a look at what is alread
     - `$this->logger` is a mock logging service
     - We're also calling `$this->setStringTranslation($this->getStringTranslationStub())`, which is a mechanism for mocking `$this->t()` methods.
 2. ```public function testTitleShowsCurrentUser()```
+    - This tests [`MyMessageController::title()`](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L115-L120)
     - `$controller` is instantiated using mock variables defined in `setUp()`
     - The same translation stub that we set on `$this` is getting set on `$controller`.
     - We then set the expectation that `$controller->title()` will say 'Hi John Doe.'
