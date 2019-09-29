@@ -174,12 +174,12 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     - Testing this manually in our browser, we get the correct result. 
     - So what is happening? 
     - This behavior indicates that we're missing something, but what?
-16. A good way to figure out what is missing is by looking at dependency lists for any modules you're using. In this particular case, we see that the `user` module dependent on the `system` module. Kernel tests don't install dependencies for us, so let's add it to the module list: 
+16. A good way to figure out what is missing is by looking at dependency lists for any modules you're using. In this particular case, we see that the `user` module is dependent on the `system` module. Kernel tests don't install dependencies for us, so we should try adding it to the module list: 
     ```php
     public static $modules = ['my_testing_module', 'dblog', 'user', 'system'];
     ```
 
-    If we rerun the tests now, they should pass again.
+    If we rerun the tests now, they pass again. Phew!
 17. The above assertions are just for convenience. They are slightly redundant with the unit tests from Lab 1. What we really want to test is the integration with the logging service. The easiest way to tell if the logging service is working is that it adds rows to the database. For convenience, add this helper method to your test which can be used to retrieve the _n_ most recent rows in the database log table: 
 
     ```php
