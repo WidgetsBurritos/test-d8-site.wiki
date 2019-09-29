@@ -169,7 +169,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     +    &#039;#markup&#039; =&gt; &#039;You are logged in.&#039;
     ```
     
-    - We aren't seeing an exceptions thrown or error messages, but we are expecting to have 3 messages for admin users, but we only have 1 showing up. 
+    - We aren't seeing anny exceptions thrown or error messages, but we are expecting to have 3 messages for admin users, but we only have 1 showing up. 
     - The unit tests prove users with full admin permissions get 3 messages. Testing this in our browser, we get the correct result. 
     - So what is happening? 
     - This behavior indicates that we're missing something, but what?
