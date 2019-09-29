@@ -10,7 +10,7 @@ For this, you will need an integration test to confirm [_`MyMessageController`_]
 
 You discover there is already one other Kernel test available in this module, [_MyLoggerTest_](/WidgetsBurritos/test-d8-site/blob/a40aeaa575c31d499f0b8491731b1839009b1cd4/web/modules/custom/my_testing_module/tests/src/Kernel/Logger/MyLoggerTest.php), which confirms the custom logging service interacts with the database as expected. 
 
-Before we begin, let's ensure this existing test is working as expected. We can do so by running this command:
+Before we begin, let's ensure this existing test is working as expected. We can do so by running this familiar looking command:
 ```bash
 php ./web/core/scripts/run-tests.sh --color --verbose --class 'Drupal\Tests\my_testing_module\Kernel\Logger\MyLoggerTest'
 ```
