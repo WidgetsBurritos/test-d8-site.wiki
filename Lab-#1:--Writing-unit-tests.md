@@ -71,7 +71,7 @@ To this:
   }
 ```
 
-*Note: For now you can safely assume the user is actually logged in to begin with. We will deal with that particular scenario in a later lab.*
+*Note: For now you can safely assume the user is actually logged in to begin with. We will deal with unauthenticated users in a later lab.*
 
 ## The Decision: Write a Unit Test
 
