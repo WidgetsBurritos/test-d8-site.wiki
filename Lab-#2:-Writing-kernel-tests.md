@@ -182,7 +182,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     If we rerun the tests now, they pass again. Phew!
 17. The above assertion is just for convenience. We are being a bit redundant with the unit tests from Lab 1. What we really want to test here is the integration with the logging service. The easiest way to tell if the logging service is working is that it adds rows to the database. 
 
-    For additional convenience, here is a helper method which can be used to retrieve the `$row_ct` most recent rows from the `watchdog` table. 
+    For additional convenience, here is a helper method which can be used to retrieve the `$row_ct` most recent rows, matching the specified severity level, from the `watchdog` table. 
 
     ```php
       /**
