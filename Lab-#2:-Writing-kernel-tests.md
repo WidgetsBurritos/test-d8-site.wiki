@@ -68,7 +68,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     - `user` is needed because the results are dependent on user permissions
 5. Delete the temporary `testKernelTestIsWorking()`
 6. Add a new method for our first test case:
-    ```
+    ```php
       /**
        * Tests admin user messages are properly logged, if logging enabled.
        *
@@ -79,7 +79,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
       }
     ```
 7. Add the following to the test method to attempt to set the appropriate system configuration to enable logging:
-    ```
+    ```php
     // Enable logging.
     $this->config(MyMessageController::SETTINGS)
       ->set('log_users', TRUE)
@@ -103,25 +103,26 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
           type: boolean
           label: 'Log Users?'
     ```
-10. If we rerun the tests now, they should pass again.
-11. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
+    
+    If we rerun the tests now, they should pass again.
+10. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
 
     - Add this `use` statement for the trait to the top of the file:
-      ```
+      ```php
       use Drupal\Tests\user\Traits\UserCreationTrait;
       ```
     - Use the trait for our test class:
-      ```
+      ```php
       use UserCreationTrait;
       ```
 
     - Setup the admin user:
-      ```
+      ```php
       // Setup Admin User (UID=1).
       $this->setUpCurrentUser(['uid' => 1]);
       $controller = MyMessageController::create($this->container);
       ```
-12. If we rerun the test again we should see an error like this:
+11. If we rerun the test again we should see an error like this:
     ```
     Caused by
     PDOException: SQLSTATE[HY000]: General error: 1 no such table:
@@ -129,15 +130,102 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
 
     While we installed the `dblog` module previously, we never actually created the database tables. 
-13. To create the `watchdog` table, add a setUp() method to our test:
+12. To create the `watchdog` table, add a `setUp()` method to our test class:
 
-    ```
+    ```php
       /**
        * {@inheritdoc}
        */
       protected function setUp() {
         parent::setUp();
-        $this->installEntitySchema('user');
         $this->installSchema('dblog', ['watchdog']);
       }
     ```
+    If we rerun the tests now, they should pass again.
+14. Attempt to verify the displayed message. 
+
+    ```php
+    // Confirm response.
+    $expected = [
+      '#markup' => implode('<br>', [
+        'You are logged in.',
+        'You are special.',
+        'You have yet another privilege.',
+      ]),
+    ];
+    $this->assertEquals($expected, $controller->displayMessage());
+    ```
+15. Now if we rerun the tests we should find ourselves in a somewhat baffling situation:
+    ```
+    1)
+    Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest::testGetMessageForAdminUserLogsMessagesWhenSet
+    Failed asserting that two arrays are equal.
+    --- Expected
+    +++ Actual
+    @@ @@
+     Array (
+    -    &#039;#markup&#039; =&gt; &#039;You are logged in.&lt;br&gt;You are
+    special.&lt;br&gt;You have yet another privilege.&#039;
+    +    &#039;#markup&#039; =&gt; &#039;You are logged in.&#039;
+    ```
+    
+    - We aren't seeing an exceptions thrown or error messages, but we are expecting to have 3 messages for admin users, but we only have 1 showing up. 
+    - The unit tests prove users with full admin permissions get 3 messages. Testing this in our browser, we get the correct result. 
+    - So what is happening? 
+    - This behavior indicates that we're missing something, but what?
+16. A good way to figure out what is missing is by looking at dependency lists for any modules you're using. In this particular case, we see that the `user` module dependent on the `system` module. Kernel tests don't install dependencies for us, so let's add it to the module list: 
+    ```php
+    public static $modules = ['my_testing_module', 'dblog', 'user', 'system'];
+    ```
+
+    If we rerun the tests now, they should pass again.
+17. The above assertions are just for convenience. They are slightly redundant with the unit tests from Lab 1. What we really want to test is the integration with the logging service. The easiest way to tell if the logging service is working is that it adds rows to the database. For convenience, add this helper method to your test which can be used to retrieve the _n_ most recent rows in the database log table: 
+
+    ```php
+      /**
+       * Helper method to retrieve the last watchdog message by severity.
+       *
+       * @param string $severity
+       *   Message severity.
+       * @param int $row_ct
+       *   Number of rows to return.
+       *
+       * @return array
+       *   Associative array containing messages and variables.
+       */
+      protected function getLastWatchdogRowsBySeverity($severity, $row_ct = 1) {
+        $query = $this->container->get('database')->select('watchdog', 'w');
+        $query->fields('w', ['message', 'variables']);
+        $query->condition('w.type', 'my_testing_module');
+        $query->condition('w.severity', $severity);
+        $query->orderBy('w.timestamp', 'DESC');
+        $query->range(0, $row_ct);
+        return $query->execute()->fetchAll(\PDO::FETCH_ASSOC);
+      }
+    ```
+18. We can use the above helper method to now set our expectation:
+
+    - Add this use statement to the top of your file: 
+      ```php
+      use Drupal\Core\Logger\RfcLogLevel;
+      ```
+    - Set our expectations:
+      ```php
+      // Confirm log messages.
+      $log_messages = $this->getLastWatchdogRowsBySeverity(RfcLogLevel::INFO, 3);
+      $expected = [
+        ['message' => 'super secret privilege granted'],
+        ['message' => 'yet another privilege granted'],
+      ];
+      $this->assertEquals($expected, $log_messages);
+      ```
+19. Now run the test one last time. If all went well we should have passing tests: 
+    ```
+    ---- Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest ----
+    
+    
+    Status    Group      Filename          Line Function                            
+    --------------------------------------------------------------------------------
+    Pass      Other      MyMessageControll   55 Drupal\Tests\my_testing_module\Kern
+    ```
+20. Copy and paste this method and change the various expectations for each of the other desired test cases.
