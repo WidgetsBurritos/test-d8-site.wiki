@@ -180,7 +180,9 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
 
     If we rerun the tests now, they pass again. Phew!
-17. The above assertions are just for convenience. They are slightly redundant with the unit tests from Lab 1. What we really want to test is the integration with the logging service. The easiest way to tell if the logging service is working is that it adds rows to the database. For convenience, add this helper method to your test which can be used to retrieve the _n_ most recent rows in the database log table: 
+17. The above assertion is just for convenience. We are being a bit redundant with the unit tests from Lab 1. What we really want to test here is the integration with the logging service. The easiest way to tell if the logging service is working is that it adds rows to the database. 
+
+    For convenience, here is a helper method which can be used to retrieve the _n_ most recent rows from the `watchdog` table. 
 
     ```php
       /**
@@ -192,11 +194,11 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
        *   Number of rows to return.
        *
        * @return array
-       *   Associative array containing messages and variables.
+       *   Associative array containing messages.
        */
       protected function getLastWatchdogRowsBySeverity($severity, $row_ct = 1) {
         $query = $this->container->get('database')->select('watchdog', 'w');
-        $query->fields('w', ['message', 'variables']);
+        $query->fields('w', ['message']);
         $query->condition('w.type', 'my_testing_module');
         $query->condition('w.severity', $severity);
         $query->orderBy('w.timestamp', 'DESC');
