@@ -73,7 +73,7 @@ To this:
 
 *Note: For now you can safely assume the user is actually logged in to begin with. We will deal with that particular scenario in a later lab.*
 
-## The Decision to Test
+## The Decision to Write a Unit Test
 
 You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
 
