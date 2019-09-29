@@ -4,7 +4,7 @@ In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageC
 
 ## The Decision: Write a Kernel Test
 
-For this, you will need an integration test to confirm _`MyMessageController`_ and _`MyLogger`_ are all working correctly together. You decide to use a kernel test here. Another smart choice!
+For this, you will need an integration test to confirm [_`MyMessageController`_](/WidgetsBurritos/test-d8-site/blob/a40aeaa575c31d499f0b8491731b1839009b1cd4/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and [_`MyLogger`_](/WidgetsBurritos/test-d8-site/blob/a40aeaa575c31d499f0b8491731b1839009b1cd4/web/modules/custom/my_testing_module/src/Logger/MyLogger.php) are all working correctly together. You decide to use a kernel test here. Another smart choice!
 
 ## Running the Tests
 
