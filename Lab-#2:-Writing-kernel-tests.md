@@ -232,3 +232,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     Pass      Other      MyMessageControll   55 Drupal\Tests\my_testing_module\Kern
     ```
 20. Copy and paste this method and change the various expectations for each of the other desired test cases.
+
+## Automate the Test Running
+
+You can now test your changes against the full test suite, by opening a pull request against this repo and let GitHub Actions take care of the rest. 
