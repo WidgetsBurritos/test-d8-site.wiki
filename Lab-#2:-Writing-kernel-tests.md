@@ -170,7 +170,8 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
     
     - We aren't seeing any exceptions thrown or error messages, but we are expecting to have 3 messages for admin users, but we only have 1 showing up. 
-    - The unit tests prove users with full admin permissions get 3 messages. Testing this in our browser, we get the correct result. 
+    - The unit tests prove users with full admin permissions get 3 messages. 
+    - Testing this manually in our browser, we get the correct result. 
     - So what is happening? 
     - This behavior indicates that we're missing something, but what?
 16. A good way to figure out what is missing is by looking at dependency lists for any modules you're using. In this particular case, we see that the `user` module dependent on the `system` module. Kernel tests don't install dependencies for us, so let's add it to the module list: 
