@@ -118,7 +118,7 @@ Before writing any new tests for this class, let's take a look at what is alread
     - The same translation stub that we set on `$this` is getting set on `$controller`.
     - We then set the expectation that `$controller->title()` will say 'Hi John Doe.'
 
-## Writing the Tests
+## Writing the Unit Tests
 
 1. Create a new unit test method.
     ```php
