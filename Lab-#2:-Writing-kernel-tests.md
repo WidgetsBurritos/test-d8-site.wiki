@@ -1,6 +1,6 @@
 ## Problem Statement
 
-In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController_](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller conditionally writes messages to the system log through a custom log service, if that feature is turned on in the admin panel. You want to verify that your controller and log service are working together as expected in these various conditions.
+In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController_](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller conditionally writes messages to the system log through a custom logging service, if that feature is turned on in the admin panel. You want to verify that your controller and logging service are working together as expected in these various conditions.
 
 ## The Decision: Write a Kernel Test
 
