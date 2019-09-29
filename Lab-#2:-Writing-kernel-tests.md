@@ -1,6 +1,6 @@
 ## Problem Statement
 
-In [Lab 1](Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController_](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller is writing messages to the system log through a custom log service. You want to verify that your controller and the log service are working together as expected. 
+In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController_](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller is writing messages to the system log through a custom log service. You want to verify that your controller and the log service are working together as expected. 
 
 ## The Decision: Write a Kernel Test
 
