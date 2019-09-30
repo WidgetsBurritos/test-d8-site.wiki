@@ -4,6 +4,5 @@ See the following labs:
 
 * [Lab #1: Writing unit tests](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%231:--Writing-unit-tests)
 * [Lab #2: Writing kernel tests](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%232:-Writing-kernel-tests)
-* [Lab #3: Writing browser tests with BrowserTestBase](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%233:-Writing-browser-tests-with-BrowserTestBase)
-* [Lab #4: Writing browser tests with Nightwatch.js](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%234:-Writing-browser-tests-with-Nightwatch.js)
-* [Lab #5: Writing acceptance tests with behat](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%235:-Writing-acceptance-tests-with-behat)
+* [Lab #3: Writing system tests with BrowserTestBase and Nightwatch.js](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%233:-Writing-browser-tests-with-BrowserTestBase)
+* [Lab #4: Writing acceptance tests with behat](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%235:-Writing-acceptance-tests-with-behat)
