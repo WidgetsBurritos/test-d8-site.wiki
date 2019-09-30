@@ -2,7 +2,7 @@ Welcome to the Test D8 Site. This project is to be used in tandem with the [Test
 
 See the following labs:
 
-* [Lab #1: Writing unit tests](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%231:--Writing-unit-tests)
-* [Lab #2: Writing kernel tests](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%232:-Writing-kernel-tests)
-* [Lab #3: Writing system tests with BrowserTestBase and Nightwatch.js](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%233:-Writing-browser-tests-with-BrowserTestBase)
-* [Lab #4: Writing acceptance tests with behat](https://github.com/WidgetsBurritos/test-d8-site/wiki/Lab-%235:-Writing-acceptance-tests-with-behat)
+* [Lab #1: Writing unit tests](/WidgetsBurritos/test-d8-site/wiki/Lab-%231:--Writing-unit-tests)
+* [Lab #2: Writing kernel tests](/WidgetsBurritos/test-d8-site/wiki/Lab-%232:-Writing-kernel-tests)
+* [Lab #3: Writing system tests with BrowserTestBase and Nightwatch.js](/WidgetsBurritos/test-d8-site/wiki/Lab-%233:-Writing-system-tests-with-BrowserTestBase-and-Nightwatch.js)
+* [Lab #4: Writing acceptance tests with behat](/WidgetsBurritos/test-d8-site/wiki/Lab-%234:-Writing-acceptance-tests-with-behat)
