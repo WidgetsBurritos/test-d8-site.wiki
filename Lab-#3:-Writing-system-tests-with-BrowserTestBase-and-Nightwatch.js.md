@@ -1,8 +1,9 @@
-## Problem Statement
+## Part 1: The Security Bug
+### Problem Statement
 
 Oh no! You've just discovered a pretty major security flaw in your module. Unauthenticated users can access `/my-message` even though this functionality was supposed to be accessible for authenticated users. 
 
-## The Proposed Fix
+### The Proposed Fix
 
 To fix it, you are proposing changing the route in `my_testing_module.routing.yml` from:
 ```yaml
@@ -25,16 +26,16 @@ my_testing_module.my_message:
     _role: 'authenticated'
 ```
 
-## The Decision: Write a Functional Test
+### The Decision: Write a Functional Test
 
 You decide just fixing the problem isn't enough. You want to add functional test coverage to ensure this code doesn't break again. Yet another great move!
 
 Upon digging you discover there's already a functional test present in [`tests/src/Functional/MyFunctionalTest.php`](/test-d8-site/blob/master/web/modules/custom/my_testing_module/tests/src/Functional/MyFunctionalTest.php).
 
-You determine you only need one additional test case:
-- Ensuring authenticated users receive a 403 status code when attempting to access the route.
+1. You decide to modify the existing test case to ensure a 200 status code.
+2. You determine you only need one more test case ensuring authenticated users receive a 403 status code.
 
-## Running the Tests
+### Running the Tests
 
 Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
 ```bash
@@ -56,5 +57,29 @@ Pass      Other      MyFunctionalTest.   44 Drupal\Tests\my_testing_module\Func
 
 If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
 
-## Writing the Test
-TODO
+### Writing the Test
+
+1. Add `$assert->statusCodeEquals(200);` to the `testMessageControllerIsLoadingForAuthenticatedUsers()` method.
+2. Rerun the test to ensure everything still works as expected.
+3. Create a new test case method for our 403 test:
+    ```php
+    /**
+     * Confirm unauthenticated users can't access controller route.
+     */
+    public function testMessageControllerDoesntLoadForUnauthenticatedUsers() {
+    }
+    ```
+4. Retrieve our WebAssert session object inside the new test:
+    ```php
+    $assert = $this->assertSession();
+    ```
+5. Navigate to the controller router:
+    ```php
+    $this->drupalGet('my-message');
+    ```
+6. Check for expected failure message and status code:
+    ```php
+    $assert->pageTextContains('You are not authorized to access this page.');
+    $assert->statusCodeEquals(403);
+    ```
+7. Rerun the tests. 
