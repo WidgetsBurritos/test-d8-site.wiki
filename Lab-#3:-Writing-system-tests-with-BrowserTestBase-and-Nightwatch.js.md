@@ -82,4 +82,35 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
     $assert->pageTextContains('You are not authorized to access this page.');
     $assert->statusCodeEquals(403);
     ```
-7. Rerun the tests. 
+7. Rerun the tests. If you did everything right the response should contain:
+    ```
+    ---- Drupal\Tests\my_testing_module\Functional\MyFunctionalTest ----
+    
+    
+    Status    Group      Filename          Line Function                            
+    --------------------------------------------------------------------------------
+    Pass      Other      MyFunctionalTest.   44 Drupal\Tests\my_testing_module\Func
+        
+    Pass      Other      MyFunctionalTest.   55 Drupal\Tests\my_testing_module\Func
+    ```
+
+## Part 2: The JavaScript Test
+### Problem Statement
+
+As you continue to look at your module, you notice that the admin form has some custom javascript functionality execute when the checkbox is toggle. You determine that this behavior really needs to be tested. So you opt to build a test in Nightwatch.js. Whoa! There aren't a whole lot of Drupal devs doing that yet. You're ahead of the curve on this one.
+
+### Running the Tests
+
+Before we begin let's ensure we can run the existing nightwatch test. If this is your first time doing this, you may have some setup work to do: 
+
+```
+cd web/core
+yarn install
+cp -f .env.example .env
+```
+
+Now that the prerequisites are installed you can run the tests with the following command: 
+```
+export DRUPAL_TEST_BASE_URL=http://localhost:8888
+yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/MyNightwatchTest.js
+```
