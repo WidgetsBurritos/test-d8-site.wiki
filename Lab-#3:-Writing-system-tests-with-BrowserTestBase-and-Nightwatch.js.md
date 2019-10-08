@@ -114,3 +114,42 @@ Now that the prerequisites are installed you can run the tests with the followin
 export DRUPAL_TEST_BASE_URL=http://localhost:8888
 yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/MyNightwatchTest.js
 ```
+
+### Writing the Test
+
+1. Create a new setup fixture called `web/modules/custom/my_testing_module/tests/src/Nightwatch/fixtures/TestSiteInstallTestScript.php`. This file will be referenced by nightwatch to bootstrap Drupal with the correct modules installed. 
+2. Add the following code to enable the 
+    ```php
+    <?php
+    
+    namespace Drupal\TestSite;
+    
+    /**
+     * Setup file used by Nightwatch tests.
+     */
+    class TestSiteInstallTestScript implements TestSetupInterface {
+    
+      /**
+       * {@inheritdoc}
+       */
+      public function setup() {
+        $modules = ['my_testing_module'];
+        \Drupal::service('module_installer')->install($modules);
+      }
+    
+    }
+    ```
+3. Modify the `MyNightwatchTest.js` file to use our Drupal bootstrap fixture by changing this:
+
+    ```javascript
+    browser
+      .drupalInstall()
+    ```
+    to this:
+
+    ```javascript
+    browser
+      .drupalInstall({
+        setupFile: __dirname + '/fixtures/TestSiteInstallTestScript.php',
+      })
+    ```
