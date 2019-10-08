@@ -139,13 +139,13 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/My
     
     }
     ```
-3. Modify the `MyNightwatchTest.js` file to use our Drupal bootstrap fixture by changing this:
+3. Modify the `MyNightwatchTest.js` file to use our Drupal bootstrap fixture by changing:
 
     ```javascript
     browser
       .drupalInstall()
     ```
-    to this:
+    to:
 
     ```javascript
     browser
@@ -153,3 +153,46 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/My
         setupFile: __dirname + '/fixtures/TestSiteInstallTestScript.php',
       })
     ```
+4. Delete the `'Visit the home page and ensure Powered By Drupal is present'` test case as that was merely to confirm nightwatch is working correctly.
+5. Create a new test case by adding this:
+    ```javascript
+    'Visit the message module settings and toggle log settings': (browser) => {
+      // New code will be added here.
+
+      // Clean up our session.
+      browser
+        .end();
+    }
+    ```
+6. Within the test case, login as an admin user and navigate to the settings page:
+    ```javascript
+    // Navigate to module admin setting.
+    browser
+      .drupalLoginAsAdmin()
+      .drupalRelativeURL('/admin/config/system/my_testing_module/settings');
+    ```
+    
+    Rerun Nightwatch. If you did everything correctly tests should still be passing.
+7. Confirm that `label[for=edit-log-users]` has `my-unchecked-class` set and not `my-checked-class`:
+    ```javascript
+    // Confirm label contains correct CSS class.
+    browser
+      .assert.cssClassPresent('label[for=edit-log-users]', 'my-unchecked-class')
+      .assert.cssClassNotPresent('label[for=edit-log-users]', 'my-checked-class')
+    ```
+8. Retrieve the state of the checkbox by executing a command directly in the browser and then asserting the value is `false`: 
+     ```javascript
+      .execute(function() {
+        return Drupal.myMessageLogging.myCheckbox.checked;
+      }, [], function (result) {
+        browser.assert.strictEqual(result.value, false);
+      })
+     ```
+
+     Rerun Nightwatch. If you did everything correctly tests should still be passing.
+9. Toggle the checkbox state: 
+    ```javascript
+    browser
+      .click('input[name=log_users]')
+    ```
+10. Now reusing what we've learned above, confirm the checkbox state and label classes are correct. Then flip the checkbox state one more time, and confirm everything reverted back to normal.
