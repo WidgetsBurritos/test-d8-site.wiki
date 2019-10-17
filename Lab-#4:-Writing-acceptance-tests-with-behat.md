@@ -62,8 +62,10 @@ Feature: Powered by Drupal
     > No ability to create roles in Drupal\Driver\BlackboxDriver. Put `@api` into your feature and add an API driver (ex: `api_driver: drupal`) in behat.yml. (Drupal\Driver\Exception\UnsupportedDriverActionException)
 
 7. Add `@api` above the scenario and try again. The tests should pass this time. 
-8. Add tests for users with these permissions as well: 
+8. Now you decide you want to add tests for users with these other permission combinations as well: 
     - `yet another privilege`
     - `access content`
     - `yet another privilege` + `my super secret privilege`
-9. At this point you should realize you are repeating a lot of the same code in your scenarios. Try to rewrite these scenarios using a scenario outline instead.
+9. At this point you should realize you are repeating a lot of the same syntax over and over again in your scenarios. Try to rewrite these scenarios using a scenario outline instead.
+
+See [Pull Request #14](https://github.com/WidgetsBurritos/test-d8-site/pull/14) if you need assistance.
