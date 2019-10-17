@@ -48,7 +48,7 @@ Feature: Powered by Drupal
     ```
 4. Run the behat tests. If all went well all of the tests should still be passing. 
 5. Add a scenario checking for the `my super secret privilege` permission: 
-     ```bash
+     ```gherkin
        Scenario: Verify users with "my super secret privilege"
          Given I am logged in as a user with the "my super secret privilege" permission
          And I am on "/my-message"
