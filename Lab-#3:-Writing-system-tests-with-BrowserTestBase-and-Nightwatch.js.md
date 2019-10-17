@@ -196,3 +196,7 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/My
       .click('input[name=log_users]')
     ```
 10. Now reusing what we've learned above, confirm the checkbox state and label classes are correct. Then flip the checkbox state one more time, and confirm everything reverted back to normal.
+
+## Need Assistance?
+
+If you're stuck, have a look at [Pull Request #13](https://github.com/WidgetsBurritos/test-d8-site/pull/13) (but ignore the changes to the Dockerfiles as I was trying to fix something with Github Actions).
