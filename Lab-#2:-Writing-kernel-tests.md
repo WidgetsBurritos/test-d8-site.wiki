@@ -233,6 +233,6 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
 20. Copy and paste this method and change the various expectations for each of the other desired test cases.
 
-## Automate the Test Running
+## Need Assistance?
 
-You can now test your changes against the full test suite, by opening a pull request against this repo and let GitHub Actions take care of the rest. 
+If you're stuck, have a look at [Pull Request #6](https://github.com/WidgetsBurritos/test-d8-site/pull/6)
