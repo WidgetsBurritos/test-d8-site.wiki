@@ -68,4 +68,6 @@ Feature: Powered by Drupal
     - `yet another privilege` + `my super secret privilege`
 9. At this point you should realize you are repeating a lot of the same syntax over and over again in your scenarios. Try to rewrite these scenarios using a scenario outline instead.
 
-See [Pull Request #14](https://github.com/WidgetsBurritos/test-d8-site/pull/14) if you need assistance.
+## Need Assistance?
+
+If you're stuck, have a look at [Pull Request #14](https://github.com/WidgetsBurritos/test-d8-site/pull/14)
