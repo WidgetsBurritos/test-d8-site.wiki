@@ -58,9 +58,9 @@ Feature: Powered by Drupal
          And the response should not contain "You have yet another privilege"
      ```
 6. Rerun the tests. You should see a failure like this: 
-    ```
-      No ability to create roles in Drupal\Driver\BlackboxDriver. Put `@api` into your feature and add an API driver (ex: `api_driver: drupal`) in behat.yml. (Drupal\Driver\Exception\UnsupportedDriverActionException)
-    ```
+
+    > No ability to create roles in Drupal\Driver\BlackboxDriver. Put `@api` into your feature and add an API driver (ex: `api_driver: drupal`) in behat.yml. (Drupal\Driver\Exception\UnsupportedDriverActionException)
+
 7. Add `@api` above the scenario and try again. The tests should pass this time. 
 8. Add tests for users with these permissions as well: 
     - `yet another privilege`
