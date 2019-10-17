@@ -6,6 +6,27 @@ Your stakeholders weren't extremely thrilled to find out your system had these s
 
 Write some very simple acceptance tests with behat to prove this issue has been resolved once and for all.
 
+## Running the Tests
+Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
+
+```bash
+BEHAT_PARAMS='{"extensions" : {"Behat\\MinkExtension" : {"base_url" : "http://localhost:8888"}}}' ./vendor/bin/behat
+```
+
+The response should contain the following text:
+
+```bash
+@api
+Feature: Powered by Drupal
+
+  Scenario:                                                          # features/drupal/powered-by.feature:4
+    When I visit "/"                                                 # Drupal\DrupalExtension\Context\MinkContext::assertAtPath()
+    Then the response should contain "Welcome to Drush Site-Install" # Drupal\DrupalExtension\Context\MinkContext::assertResponseContains()
+    And the cache tag "|http_response|" is present                   # FeatureContext::theCacheTagIsPresent()
+    And the cache context "|url.path.is_front|" is present           # FeatureContext::theCacheContextIsPresent()
+```
+
+
 ## Writing the Acceptance Test
 
 1. Create a new file called `features/drupal/my-message.feature`.
@@ -25,11 +46,7 @@ Write some very simple acceptance tests with behat to prove this issue has been 
         And the response should not contain "You are special"
         And the response should not contain "You have yet another privilege"
     ```
-4. Run the behat tests
-     ```bash
-     BEHAT_PARAMS='{"extensions" : {"Behat\\MinkExtension" : {"base_url" : "http://localhost:8888"}}}' ./vendor/bin/behat
-     ```
-     If all went well all of the tests should still be passing. 
+4. Run the behat tests. If all went well all of the tests should still be passing. 
 5. Add a scenario checking for the `my super secret privilege` permission: 
      ```bash
        Scenario: Verify users with "my super secret privilege"
