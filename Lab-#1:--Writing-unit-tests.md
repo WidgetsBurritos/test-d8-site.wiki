@@ -209,6 +209,6 @@ Pass      Other      MyMessageControll   83 Drupal\Tests\my_testing_module\Unit
 
 We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
 
-## Automate the Test Running
+## Need Assistance?
 
-You can now test your changes against the full test suite, by opening a pull request against this repo and let GitHub Actions take care of the rest. 
+If you're stuck, have a look at [Pull Request #3](https://github.com/WidgetsBurritos/test-d8-site/pull/3)
