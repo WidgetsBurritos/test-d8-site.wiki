@@ -1,6 +1,6 @@
 ## Problem Statement
 
-Your stakeholders weren't extremely thrilled to find out your system had these security vulnerabilities. They want to be assured that this won't happen again, but since they aren't developers, they don't understand any of your other tests.
+Your stakeholders weren't extremely thrilled to find out your system had these security vulnerabilities. They want to be assured that this won't happen again, but since they aren't developers, they don't understand any of your PHP-based tests.
 
 ## The Proposed Solution
 
