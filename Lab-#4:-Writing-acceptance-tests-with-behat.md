@@ -15,7 +15,7 @@ BEHAT_PARAMS='{"extensions" : {"Behat\\MinkExtension" : {"base_url" : "http://lo
 
 The response should contain the following text:
 
-```bash
+```gherkin
 @api
 Feature: Powered by Drupal
 
