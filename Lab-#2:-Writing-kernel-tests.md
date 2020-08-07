@@ -104,7 +104,19 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
           label: 'Log Users?'
     ```
     
-    If we rerun the tests now, they should pass again.
+    If we rerun the tests now, it will fail again, but this time, it will because this is a "Risky Test". This just means that there are no assertions in your test, at the moment, which is fine.  
+    
+    ```
+    ---- Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest ----
+    
+    
+    Status    Group      Filename          Line Function                            
+    --------------------------------------------------------------------------------
+    Fail      Other      MyMessageControll   25 Drupal\Tests\my_testing_module\Kern
+        Risky Test
+        /var/www/html/vendor/phpunit/phpunit/src/Framework/TestResult.php:890
+    ```
+
 10. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
 
     - Add this `use` statement for the trait to the top of the file:
